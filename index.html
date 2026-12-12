@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3e0a16">
+  <title>إلى مصطفى... سيد الرجال | كل عام وإنت بألف خير ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    body { min-height: 100vh; margin: 0; padding-bottom: 5rem; font-family: "Tajawal", "Segoe UI", sans-serif; color: #2C1A1D; background: radial-gradient(circle at top,#FFFDF9 0%,#FAF6F0 55%,#EFE5D5 100%); }
+    button { font: inherit; cursor: pointer; }
+    #toolbar { position: fixed; z-index: 50; inset: auto 0 0; padding: .8rem 1rem; color: #fffdf9; background: #2C1A1D; border-top: 2px solid #C8A464; box-shadow: 0 -8px 25px #0003; }
+    #toolbar > div { max-width: 64rem; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    #toolbar > div > div { display: flex; align-items: center; gap: .5rem; }
+    #toolbar button, #exitPreview, #wishBtn, #replayMaze, #uploadPuzzle, #shufflePuzzle, #solvePuzzle { border: 0; border-radius: .75rem; padding: .65rem 1rem; background: #C8A464; color: #2C1A1D; font-weight: 700; }
+    #exitPreview { position: fixed; z-index: 50; bottom: 1rem; left: 1rem; }
+    #envelope { position: fixed; z-index: 40; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; color: #FAF6F0; background: linear-gradient(#2B0C14,#45111E,#1E080E); transition: opacity .7s; }
+    #envelope > div { width: min(100%, 28rem); display: grid; justify-items: center; gap: 1.25rem; }
+    #envelope h1 { margin: 0; font-family: "Aref Ruqaa", Georgia, serif; font-size: clamp(2.5rem, 8vw, 3.5rem); line-height: 1.5; color: #EFE0C2; }
+    #envelope > div > div { width: 100%; min-height: 15rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #DFC38D; border-radius: 1.25rem; background: linear-gradient(135deg,#FFFDF9,#E5D0AB); box-shadow: 0 20px 50px #0008; }
+    #envelope > div > div p { margin: 1rem; color: #2C1A1D; font-family: Georgia,serif; font-size: 1.3rem; font-weight: 700; }
+    #openEnvelope { width: 6rem; height: 6rem; border-radius: 50%; border: 2px solid #3E0A16; color: #EFE0C2; }
+    #main { width: min(100%, 58rem); margin: 0 auto; padding: 3rem 1rem 7rem; display: flex; flex-direction: column; gap: 3.5rem; transition: opacity 1s; }
+    #main > header, #main section > div:first-child { text-align: center; }
+    #main h2, #main h3 { font-family: "Aref Ruqaa", Georgia, serif; color: #5B1223; }
+    #main h2 { font-size: clamp(2rem, 6vw, 3rem); }
+    #main section { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #DFC38D; border-radius: 1.5rem; background-color: #FFFDF9; box-shadow: 0 12px 30px #3e0a1618; }
+    .paper { background: #FFFDF9; background-image: radial-gradient(rgba(200,164,100,.12) 1px,transparent 0),linear-gradient(to bottom,rgba(255,255,255,.7),rgba(242,233,219,.45)); background-size: 22px 22px,100% 100%; box-shadow: 0 20px 50px #3e0a161a,inset 0 0 40px #c8a46426; }
+    #album { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 14rem),1fr)); gap: 1.25rem; }
+    #album article { padding: .8rem; border: 1px solid #DFC38D; border-radius: 1rem; background: #FFFDF9; box-shadow: 0 8px 24px #3e0a1618; }
+    #album article img { width: 100%; height: 100%; object-fit: cover; }
+    #puzzle { width: min(100%,340px); }
+    #puzzle button { min-width: 0; color: #fff; font-weight: 700; text-shadow: 0 1px 3px #000; }
+    #mazeCanvas { width: min(100%,340px); height: auto; }
+    .flip { height: 13rem; perspective: 1000px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .65s; transform-style: preserve-3d; }
+    .flip-front,.flip-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; border: 2px solid #DFC38D; border-radius: 1rem; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-front { background: #FFFDF9; color: #5B1223; }
+    .flip-back { transform: rotateY(180deg); background: #5B1223; color: #FFFDF9; }
+    .seal { background: radial-gradient(circle at 35% 30%,#B32645 0%,#7A1C32 65%,#470B19 100%); box-shadow: 0 12px 28px #470b1980,inset 0 3px 6px #ffffff59,inset 0 -4px 8px #0000008c; }
+    .seal:hover { transform: scale(1.08) rotate(-3deg); }
+    .flip { perspective: 1000px; }
+    .flip-inner { transition: transform .65s; transform-style: preserve-3d; }
+    .flip.active .flip-inner { transform: rotateY(180deg); }
+    .flip-front,.flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+    .flame { background: radial-gradient(ellipse at bottom,#FFF8D6 0%,#FFD15C 45%,#FF7A00 85%,transparent 100%); box-shadow: 0 0 20px #FFB703,0 0 40px #FB8500; animation: flicker .16s infinite alternate; }
+    @keyframes flicker { to { transform: scale(1.06,.96) rotate(2deg); } }
+    body.preview .creator { display: none !important; }
+    @media (max-width: 600px) {
+      #toolbar > div { justify-content: center; }
+      #toolbar > div > div { flex-wrap: wrap; justify-content: center; }
+      #main { gap: 2rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center selection:bg-wine-600 selection:text-white">
+  <input id="puzzleInput" type="file" accept="image/*" class="hidden">
+  <input id="memoryInput" type="file" accept="image/*" class="hidden">
+  <aside id="toolbar" class="creator fixed bottom-0 inset-x-0 z-50 bg-espresso-900/95 text-ivory-50 border-t-2 border-champagne-400 px-4 py-3 shadow-xl">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div><strong class="text-champagne-200">لوحة تجهيز المفاجأة (شهناز)</strong><p id="counter" class="text-xs text-ivory-200">أضيفي صوركما ثم صدّري المفاجأة 🎁</p></div>
+      <div class="flex gap-2">
+        <button id="previewBtn" class="rounded-xl border border-champagne-300/50 px-3 py-2 text-sm">معاينة</button>
+        <button id="exportBtn" class="rounded-xl bg-champagne-400 px-4 py-2 font-bold text-espresso-900">حفظ وتصدير الموقع 🎁</button>
+      </div>
+    </div>
+  </aside>
+  <button id="exitPreview" class="creator hidden fixed bottom-4 left-4 z-50 rounded-full bg-espresso-900 px-4 py-2 text-champagne-200">العودة لوضع التعديل</button>
+
+  <section id="envelope" class="fixed inset-0 z-40 flex items-center justify-center bg-gradient-to-b from-[#2B0C14] via-[#45111E] to-[#1E080E] p-4 text-center text-ivory-100 transition-opacity duration-700">
+    <div class="w-full max-w-md space-y-6">
+      <span class="inline-block rounded-full border border-champagne-300/40 bg-champagne-400/15 px-4 py-2 text-champagne-200">مفاجأة خاصة من القلب بيوم ميلادك ✨</span>
+      <h1 class="font-ruqaa text-5xl leading-relaxed text-champagne-200">إلى مصطفى...<br><span class="text-ivory-50">سيد الرجال</span></h1>
+      <div class="relative mx-auto flex aspect-[16/11] max-w-sm flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-champagne-300 bg-gradient-to-br from-ivory-50 to-[#E5D0AB] p-6 shadow-2xl">
+        <p class="z-10 mb-12 font-amiri text-xl font-bold text-espresso-900">رسالة حب من خطيبتك شهناز 💌</p>
+        <button id="openEnvelope" aria-label="افتح الرسالة" class="seal relative z-20 flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 border-wine-800 text-champagne-200">
+          <span class="font-ruqaa text-4xl">م</span><span class="text-xs text-white">اكبس هون</span>
+        </button>
+      </div>
+      <p class="animate-pulse text-champagne-200">اكبس عالختم الشمعي لتفتح مفاجأتك يا نور عيوني ❤️</p>
+    </div>
+  </section>
+
+  <main id="main" class="hidden w-full max-w-4xl space-y-14 px-4 pb-28 pt-12 opacity-0 transition-opacity duration-1000">
+    <header class="space-y-3 text-center">
+      <div class="text-3xl text-wine-600">♥</div>
+      <h2 class="font-ruqaa text-4xl text-wine-700 sm:text-5xl">ينعاد عليك بالخير والفرح يا كل حياتي</h2>
+      <p class="text-lg text-espresso-800">كل سنة وإنت أحلى نعمة الله بعتلي ياها بهالدني 🎂❤️</p>
+    </header>
+
+    <section class="paper rounded-3xl border border-champagne-300 p-6 sm:p-10">
+      <div class="mb-6 border-b border-champagne-400/35 pb-4 font-amiri text-xl font-bold text-wine-700">رسالة من القلب ✨</div>
+      <article class="space-y-5 text-justify font-amiri text-xl leading-[2.1] sm:text-2xl">
+        <h3 class="text-center font-ruqaa text-3xl text-wine-700">إلى سيد الرجال... مصطفى</h3>
+        <p class="rounded-xl border-r-4 border-wine-600 bg-wine-50 px-4 py-3 font-bold text-wine-800">"كل عام وإنت بألف خير يا نور عيوني، وإن شاء الله بشوفك قريب مني وحدي يا أغلى ما أملك..."</p>
+        <p>أنا هون دايماً عم راقب فخر خطواتك وبآمن فيك وبأحلامك أكتر من أي شي تاني. ثق إنو اللي زرعه الله بقلبك من طموح وأمل ما رح يضيع، ورح توصل للقمة اللي بتتمناها.</p>
+        <p>إذا مالت فيك الأيام، تذكر دايماً إني هون حدك وسندك، معك ومن أجلك. رح إحمييك بدعائي بكل وقت وأستودعك الله بكل لحظة، وأسأله يحفظك إلي ويبعد عنك كل سوء.</p>
+        <p>بحبك بحضورك وبغيابك، بقربك وببعدك، ورح ضل حبك ما دام بقلبي نبض...</p>
+      </article>
+      <p class="mt-7 border-t border-champagne-400/35 pt-5 text-center font-ruqaa text-2xl text-wine-600">بختم كلامي باسمي ليبقى ذكرى معك... شهناز ❤️</p>
+    </section>
+
+    <section class="space-y-5 rounded-3xl border border-champagne-300 bg-ivory-50 p-6 shadow-xl">
+      <div class="text-center">
+        <span class="rounded-full bg-wine-100 px-4 py-1 text-sm font-bold text-wine-700">أحجية صورتنا سوا</span>
+        <h3 class="mt-3 font-ruqaa text-3xl text-wine-700">ركّب أحلى صورة جمعتنا يا حبيبي</h3>
+        <p>اكبس على قطعتين لتبدّل محلهن — الحركات: <strong id="moves">0</strong></p>
+        <button id="uploadPuzzle" class="creator mt-3 rounded-xl bg-champagne-400 px-4 py-2 font-bold text-espresso-900">اختاري صورة الأحجية 📷</button>
+      </div>
+      <div id="puzzle" class="mx-auto grid aspect-square w-full max-w-[340px] grid-cols-3 grid-rows-3 gap-1 overflow-hidden rounded-xl border-4 border-champagne-300 bg-champagne-300 p-1"></div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="shufflePuzzle" class="rounded-xl border border-champagne-400 bg-ivory-200 px-4 py-2 font-bold">خربط القطع</button>
+        <button id="solvePuzzle" class="rounded-xl bg-wine-600 px-4 py-2 font-bold text-white">إظهار الصورة كاملة ✨</button>
+      </div>
+      <p id="puzzleWon" class="hidden text-center font-amiri text-2xl font-bold text-wine-700">كمّلت الصورة متل ما كمّلت حياتي يا مصطفى! ❤️</p>
+    </section>
+
+    <section class="space-y-5 rounded-3xl border border-champagne-300 bg-gradient-to-br from-ivory-50 to-wine-50 p-6 shadow-xl">
+      <div class="text-center">
+        <span class="rounded-full bg-wine-100 px-4 py-1 text-sm font-bold text-wine-700">متاهة قلبي</span>
+        <h3 class="mt-3 font-ruqaa text-3xl text-wine-700">وصّل القلب لعند شهناز ❤️</h3>
+        <p id="mazeMessage" class="mt-2">استعمل الأسهم أو الأزرار لتوصل لقلبي يا بطل!</p>
+      </div>
+      <canvas id="mazeCanvas" class="mx-auto block rounded-xl border-2 border-champagne-300"></canvas>
+      <div class="mx-auto grid w-fit grid-cols-3 gap-2">
+        <span></span><button class="mazeBtn rounded-lg bg-ivory-50 px-4 py-2" data-dir="up" aria-label="أعلى">↑</button><span></span>
+        <button class="mazeBtn rounded-lg bg-ivory-50 px-4 py-2" data-dir="left" aria-label="يسار">←</button><button class="mazeBtn rounded-lg bg-ivory-50 px-4 py-2" data-dir="down" aria-label="أسفل">↓</button><button class="mazeBtn rounded-lg bg-ivory-50 px-4 py-2" data-dir="right" aria-label="يمين">→</button>
+      </div>
+      <button id="replayMaze" class="mx-auto block rounded-xl bg-wine-600 px-4 py-2 font-bold text-white">العبها مرة تانية</button>
+    </section>
+
+    <section class="space-y-6 rounded-3xl border border-champagne-300 bg-ivory-50/95 p-6 shadow-xl sm:p-8">
+      <div class="text-center">
+        <span class="rounded-full bg-wine-100 px-4 py-1 text-sm font-bold text-wine-700">ألبوم ذكرياتنا</span>
+        <h3 class="mt-3 font-ruqaa text-3xl text-wine-700">حكاياتنا الحلوة بكل صورة</h3>
+        <p class="mt-2 text-sm">كل صورة إلنا وراها قصة وضحكة بتخلي قلبي يرقص من الفرح يا حبيبي ✨</p>
+      </div>
+      <div id="album" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="text-center"><h3 class="font-ruqaa text-3xl text-wine-700">أشياء بعشقها فيك يا مصطفى</h3><p>اكبس على كل كرت لتقلبه وتشوف شو مخبّيتلك جوا 😉</p></div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="flip h-52 cursor-pointer" role="button" tabindex="0"><div class="flip-inner relative h-full">
+          <div class="flip-front absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-ivory-50 p-5 text-center font-ruqaa text-2xl text-wine-700">طيبة قلبك ❤️</div>
+          <div class="flip-back absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-wine-700 p-5 text-center font-amiri text-xl text-white">قلبك الأبيض وحنيّتك عليّي بتسوى الدني كلا ❤️</div>
+        </div></div>
+        <div class="flip h-52 cursor-pointer" role="button" tabindex="0"><div class="flip-inner relative h-full">
+          <div class="flip-front absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-ivory-50 p-5 text-center font-ruqaa text-2xl text-wine-700">ضحكتك ☀️</div>
+          <div class="flip-back absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-wine-700 p-5 text-center font-amiri text-xl text-white">بس تضحك بتضوّي حياتي كلا... الله لا يحرمني من هالضحكة 🤍</div>
+        </div></div>
+        <div class="flip h-52 cursor-pointer" role="button" tabindex="0"><div class="flip-inner relative h-full">
+          <div class="flip-front absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-ivory-50 p-5 text-center font-ruqaa text-2xl text-wine-700">وقفتك حدي 🛡️</div>
+          <div class="flip-back absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-wine-700 p-5 text-center font-amiri text-xl text-white">بحب إنك سندي وظهري بكل موقف، ووجودك حدي بيعطيني أمان الدني كلا.</div>
+        </div></div>
+        <div class="flip h-52 cursor-pointer" role="button" tabindex="0"><div class="flip-inner relative h-full">
+          <div class="flip-front absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-ivory-50 p-5 text-center font-ruqaa text-2xl text-wine-700">هضامتك 😉</div>
+          <div class="flip-back absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-champagne-300 bg-wine-700 p-5 text-center font-amiri text-xl text-white">نهفاتك وهضامتك بتنسّيني كل تعب الدني... بتضل أهضم واحد بالكون 😂</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="paper space-y-5 rounded-3xl border-2 border-champagne-300 p-7 text-center">
+      <h3 class="font-ruqaa text-3xl text-wine-700">تمنّى أمنية وانفخ عالشمعة يا مصطفى! 🎂</h3>
+      <p>اكبس عالشمعة أو عالزر لتطفيها وتحتفل بيوم ميلادك ✨</p>
+      <button id="candle" aria-label="أطفئ الشمعة" class="mx-auto flex h-32 w-12 flex-col items-center justify-end">
+        <span id="flame" class="flame mb-1 h-8 w-5 rounded-full"></span><span class="h-20 w-4 rounded-t bg-gradient-to-b from-wine-500 to-wine-800"></span>
+      </button>
+      <button id="wishBtn" class="rounded-2xl bg-wine-600 px-7 py-3 font-bold text-white">انفخ عالشمعة وتمنّى أمنية</button>
+      <p id="wish" class="hidden font-amiri text-2xl font-bold text-wine-800">كل عام وإنت بألف خير يا حبيبي، وعقبال المية سنة سوا! 🎉❤️</p>
+    </section>
+    <footer class="pb-8 text-center text-sm">انعمل بكل حب كرمال عيون مصطفى • من خطيبتك وحبيبتك شهناز ❤️</footer>
+  </main>
+  <script id="mediaStore" type="application/json">{"puzzleImage":"","memories":["","","","","","",""]}</script>
+  <script>
+    const titles = ['السلطان عالعرش 👑','تزبيط البابيون 🎀','نظرة أمان 🤍','أحلى سيلفي بالسيارة 🚗','تحت السما الزرقا ☀️','بوسة الجبين 💍','أحلى جمعة ولمّة 🌤️'];
+    const stories = [
+      'شوفوا القعدة والهيبة... وأنا طبعاً مستشارة السلطان الأولى 😂❤️',
+      'كنت عم أتأكد إنك طالع أحلى عريس بالكون، وطلعت بتاخد العقل!',
+      'لما تكون حدي بحس إنو كل هموم الدني اختفت.',
+      'حتى بالزحمة معك المشوار بيصير أحلى!',
+      'ضحكة طالعة من القلب بلا أي تصنّع، الله يديمها عوجهك.',
+      'الله يجمعنا قريباً تحت سقف واحد يا نور عيوني.',
+      'كل لحظة بتجمعنا بتصير قصة بنحكيها لبعدين وبنبتسم.'
+    ];
+    let media = JSON.parse(document.getElementById('mediaStore').textContent);
+    let selected = 0;
+    const album = document.getElementById('album');
+    function renderAlbum() {
+      album.replaceChildren();
+      titles.forEach((title, i) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl border border-champagne-300 bg-ivory-50 p-3 shadow-lg';
+        const frame = document.createElement('div');
+        frame.className = 'relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-ivory-200 to-champagne-200';
+        if (media.memories[i]) {
+          const img = document.createElement('img'); img.src = media.memories[i]; img.alt = title; img.className = 'h-full w-full object-cover'; frame.append(img);
+        } else {
+          const placeholder = document.createElement('p'); placeholder.className = 'p-4 text-center font-amiri text-xl font-bold text-wine-800'; placeholder.textContent = title; frame.append(placeholder);
+        }
+        const edit = document.createElement('button'); edit.className = 'creator absolute left-2 top-2 rounded-full bg-espresso-900/80 px-3 py-2 text-xs font-bold text-white'; edit.textContent = media.memories[i] ? 'تغيير الصورة' : 'إضافة صورة 📷';
+        edit.addEventListener('click', () => { selected = i; document.getElementById('memoryInput').click(); }); frame.append(edit);
+        const heading = document.createElement('h4'); heading.className = 'mt-3 text-center font-ruqaa text-xl text-wine-700'; heading.textContent = title;
+        const text = document.createElement('p'); text.className = 'mt-1 text-center font-amiri text-lg font-bold'; text.textContent = stories[i];
+        card.append(frame, heading, text); album.append(card);
+      });
+      document.getElementById('counter').textContent = `الصور الجاهزة في الألبوم: ${media.memories.filter(Boolean).length}/7`;
+    }
+    document.getElementById('memoryInput').addEventListener('change', async event => {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const scale = Math.min(1, 780 / Math.max(image.naturalWidth, image.naturalHeight));
+          const canvas = document.createElement('canvas'); canvas.width = Math.round(image.naturalWidth * scale); canvas.height = Math.round(image.naturalHeight * scale);
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          media.memories[selected] = canvas.toDataURL('image/jpeg', .84); renderAlbum(); event.target.value = '';
+        };
+        image.onerror = () => alert('تعذّر فتح الصورة. اختاري ملف صورة صالحاً.'); image.src = reader.result;
+      };
+      reader.onerror = () => alert('تعذّرت قراءة الصورة. حاولي اختيارها مرة أخرى.'); reader.readAsDataURL(file);
+    });
+    document.querySelectorAll('.flip').forEach(card => {
+      const toggle = () => card.classList.toggle('active');
+      card.addEventListener('click', toggle); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+    const puzzleEl = document.getElementById('puzzle');
+    let puzzleTiles = Array.from({ length: 9 }, (_, i) => i), puzzleMoves = 0, selectedTile = null;
+    const fallbackImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#7A1C32"/><text x="300" y="280" text-anchor="middle" font-size="54" fill="#FFFDF9">مصطفى &amp; شهناز</text><text x="300" y="370" text-anchor="middle" font-size="36" fill="#DFC38D">كل عام وإنت سيد قلبي ❤️</text></svg>');
+    function renderPuzzle() {
+      puzzleEl.replaceChildren();
+      puzzleTiles.forEach((piece, pos) => {
+        const tile = document.createElement('button'), source = media.puzzleImage || fallbackImage;
+        tile.setAttribute('aria-label', `قطعة ${piece + 1}`);
+        tile.className = 'relative rounded-md bg-cover';
+        tile.style.backgroundImage = `url("${source}")`;
+        tile.style.backgroundSize = '300% 300%';
+        tile.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
+        if (selectedTile === pos) tile.classList.add('ring-4', 'ring-wine-600');
+        tile.textContent = String(piece + 1);
+        tile.addEventListener('click', () => {
+          if (selectedTile === null) selectedTile = pos;
+          else if (selectedTile === pos) selectedTile = null;
+          else {
+            [puzzleTiles[selectedTile], puzzleTiles[pos]] = [puzzleTiles[pos], puzzleTiles[selectedTile]];
+            selectedTile = null; puzzleMoves++; document.getElementById('moves').textContent = String(puzzleMoves);
+          }
+          const won = puzzleTiles.every((value, index) => value === index);
+          document.getElementById('puzzleWon').classList.toggle('hidden', !won);
+          if (won && typeof confetti === 'function') confetti({ particleCount: 85, spread: 80 });
+          renderPuzzle();
+        });
+        puzzleEl.append(tile);
+      });
+    }
+    function shufflePuzzle() {
+      do { puzzleTiles.sort(() => Math.random() - .5); } while (puzzleTiles.every((value, index) => value === index));
+      puzzleMoves = 0; selectedTile = null;
+      document.getElementById('moves').textContent = '0'; document.getElementById('puzzleWon').classList.add('hidden'); renderPuzzle();
+    }
+    document.getElementById('uploadPuzzle').addEventListener('click', () => document.getElementById('puzzleInput').click());
+    document.getElementById('puzzleInput').addEventListener('change', event => {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const size = Math.min(image.naturalWidth, image.naturalHeight), x = (image.naturalWidth - size) / 2, y = (image.naturalHeight - size) / 2;
+          const canvas = document.createElement('canvas'); canvas.width = canvas.height = 760;
+          canvas.getContext('2d').drawImage(image, x, y, size, size, 0, 0, 760, 760);
+          media.puzzleImage = canvas.toDataURL('image/jpeg', .84); event.target.value = ''; shufflePuzzle();
+        };
+        image.onerror = () => alert('تعذّر فتح الصورة. اختاري ملف صورة صالحاً.'); image.src = reader.result;
+      };
+      reader.onerror = () => alert('تعذّرت قراءة الصورة. حاولي اختيارها مرة أخرى.'); reader.readAsDataURL(file);
+    });
+    document.getElementById('shufflePuzzle').addEventListener('click', shufflePuzzle);
+    document.getElementById('solvePuzzle').addEventListener('click', () => {
+      puzzleTiles = Array.from({ length: 9 }, (_, i) => i); document.getElementById('puzzleWon').classList.remove('hidden'); renderPuzzle();
+    });
+    renderPuzzle();
+    const maze = [
+      [0,1,0,0,0,1,0,0,0],[0,1,0,1,0,1,0,1,0],[0,0,0,1,0,0,0,1,0],
+      [1,1,0,1,1,1,0,1,0],[0,0,0,0,0,1,0,0,0],[0,1,1,1,0,1,1,1,0],
+      [0,1,0,0,0,0,0,1,0],[0,1,0,1,1,1,0,1,0],[0,0,0,1,0,0,0,0,0]
+    ];
+    let player = { r: 0, c: 0 }, mazeDone = false;
+    const mazeCanvas = document.getElementById('mazeCanvas'), mazeCtx = mazeCanvas.getContext('2d');
+    function renderMaze() {
+      const size = Math.min(window.innerWidth - 80, 340), cell = size / 9;
+      mazeCanvas.width = mazeCanvas.height = size;
+      maze.forEach((row, r) => row.forEach((wall, c) => {
+        mazeCtx.fillStyle = wall ? '#7A1C32' : '#FFFDF9'; mazeCtx.fillRect(c * cell, r * cell, cell, cell);
+        mazeCtx.strokeStyle = '#DFC38D'; mazeCtx.strokeRect(c * cell, r * cell, cell, cell);
+      }));
+      mazeCtx.textAlign = 'center'; mazeCtx.textBaseline = 'middle'; mazeCtx.font = `${cell * .62}px sans-serif`;
+      mazeCtx.fillText('💖', 8 * cell + cell / 2, 8 * cell + cell / 2);
+      mazeCtx.fillText('❤️', player.c * cell + cell / 2, player.r * cell + cell / 2);
+    }
+    function moveMaze(direction) {
+      if (mazeDone) return;
+      const r = player.r + (direction === 'up' ? -1 : direction === 'down' ? 1 : 0);
+      const c = player.c + (direction === 'left' ? -1 : direction === 'right' ? 1 : 0);
+      if (r < 0 || c < 0 || r > 8 || c > 8 || maze[r][c]) {
+        document.getElementById('mazeMessage').textContent = 'طريق مسدود! ركّز يا سيد الرجال ❤️'; return;
+      }
+      player = { r, c }; renderMaze();
+      if (r === 8 && c === 8) {
+        mazeDone = true; document.getElementById('mazeMessage').textContent = 'وصلت لقلبي يا نور عيوني! ❤️🎉';
+        if (typeof confetti === 'function') confetti({ particleCount: 85, spread: 80 });
+      } else document.getElementById('mazeMessage').textContent = 'قربت توصل لعندي يا بطل... كمّل! ✨';
+    }
+    document.querySelectorAll('.mazeBtn').forEach(button => button.addEventListener('click', () => moveMaze(button.dataset.dir)));
+    window.addEventListener('keydown', event => {
+      const directions = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+      if (directions[event.key] && document.getElementById('main').classList.contains('hidden') === false) {
+        event.preventDefault(); moveMaze(directions[event.key]);
+      }
+    });
+    document.getElementById('replayMaze').addEventListener('click', () => {
+      player = { r: 0, c: 0 }; mazeDone = false; document.getElementById('mazeMessage').textContent = 'استعمل الأسهم أو الأزرار لتوصل لقلبي يا بطل!'; renderMaze();
+    });
+    window.addEventListener('resize', renderMaze); renderMaze();
+    document.getElementById('openEnvelope').addEventListener('click', () => {
+      if (typeof confetti === 'function') confetti({ particleCount: 85, spread: 80, origin: { y: .65 } });
+      const envelope = document.getElementById('envelope'), main = document.getElementById('main');
+      envelope.style.opacity = '0'; setTimeout(() => { envelope.classList.add('hidden'); main.classList.remove('hidden'); setTimeout(() => main.style.opacity = '1', 50); }, 650);
+    });
+    function blowCandle() {
+      const flame = document.getElementById('flame'), wish = document.getElementById('wish');
+      const off = !flame.classList.contains('hidden'); flame.classList.toggle('hidden', off); wish.classList.toggle('hidden', !off);
+      document.getElementById('wishBtn').textContent = off ? 'ضوّي الشمعة مرة تانية' : 'انفخ عالشمعة وتمنّى أمنية';
+      if (off && typeof confetti === 'function') confetti({ particleCount: 125, spread: 85, origin: { y: .65 } });
+    }
+    document.getElementById('candle').addEventListener('click', blowCandle);
+    document.getElementById('wishBtn').addEventListener('click', blowCandle);
+    const previewBtn = document.getElementById('previewBtn'), exitPreview = document.getElementById('exitPreview');
+    previewBtn.addEventListener('click', () => { document.body.classList.add('preview'); document.getElementById('toolbar').classList.add('hidden'); exitPreview.classList.remove('hidden'); });
+    exitPreview.addEventListener('click', () => { document.body.classList.remove('preview'); document.getElementById('toolbar').classList.remove('hidden'); exitPreview.classList.add('hidden'); });
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const doc = document.documentElement.cloneNode(true);
+      doc.querySelector('#mediaStore').textContent = JSON.stringify(media);
+      doc.querySelectorAll('.creator, #memoryInput, #puzzleInput').forEach(el => el.remove());
+      doc.querySelector('#envelope').classList.remove('hidden'); doc.querySelector('#envelope').style.opacity = '1';
+      doc.querySelector('#main').classList.add('hidden'); doc.querySelector('#main').style.opacity = '0';
+      const blob = new Blob(['<!DOCTYPE html>\n' + doc.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob), link = document.createElement('a'); link.href = url; link.download = 'Mostafa-Birthday-Surprise.html'; link.click(); URL.revokeObjectURL(url);
+      if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 80, origin: { y: .65 } });
+    });
+    renderAlbum();
+  </script>
+</body>
+</html>
